@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <title>NovaStrikeX Cyberpunk Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- FontAwesome for icons -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Cyberpunk Neon Glassmorphism Theme */
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #eee;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      padding: 30px;
+    }
+    .glass-card {
+      background: rgba(20, 20, 30, 0.4);
+      border-radius: 15px;
+      box-shadow:
+        0 0 8px #ff0080,
+        0 0 15px #ff0080,
+        0 0 20px #00c3ff inset,
+        0 0 30px #00c3ff inset;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 0, 128, 0.6);
+      padding: 25px;
+      margin-bottom: 25px;
+      transition: box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      box-shadow:
+        0 0 12px #ff1aff,
+        0 0 30px #ff1aff,
+        0 0 40px #00d4ff inset,
+        0 0 50px #00d4ff inset;
+    }
+    h2, h5 {
+      text-shadow: 0 0 8px #ff00c8;
+    }
+    label {
+      font-weight: 600;
+      color: #ff69b4;
+      text-shadow: 0 0 6px #ff0080;
+    }
+    input.form-control,
+    textarea.form-control,
+    select.form-select {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1.5px solid #ff00cc;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 0 5px #ff00cc;
+      transition: border-color 0.3s ease;
+    }
+    input.form-control:focus,
+    textarea.form-control:focus,
+    select.form-select:focus {
+      border-color: #00e0ff;
+      box-shadow: 0 0 10px #00e0ff;
+      background: rgba(0, 0, 0, 0.8);
+      outline: none;
+      color: #0ff;
+    }
+    .btn-neon {
+      background: linear-gradient(45deg, #ff00cc, #00e0ff);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow:
+        0 0 10px #ff00cc,
+        0 0 20px #00e0ff;
+      transition: transform 0.2s ease;
+      width: 100%;
+    }
+    .btn-neon:hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 0 20px #ff33d4,
+        0 0 40px #33e0ff;
+    }
+    .container {
+      max-width: 600px;
+    }
+    .icon-label {
+      color: #ff33cc;
+      margin-right: 8px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      user-select: none;
+      text-shadow: 0 0 20px #ff00cc;
+    }
+    .footer-text {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #999;
+      user-select: none;
+    }
+    /* Scrollbar for textarea */
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+      max-height: 180px;
+      scrollbar-width: thin;
+      scrollbar-color: #ff00cc transparent;
+    }
+    textarea.form-control::-webkit-scrollbar {
+      width: 6px;
+    }
+    textarea.form-control::-webkit-scrollbar-thumb {
+      background-color: #ff00cc;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h2><i class="fas fa-user-shield icon-label"></i> NovaStrikeX Admin Panel</h2>
+      <small>Manage Game Updates, Notices & Maintenance Mode</small>
+    </div>
+
+    <div class="glass-card">
+      <h5><i class="fas fa-code-branch icon-label"></i> Game Version</h5>
+      <input
+        type="text"
+        id="version"
+        class="form-control"
+        placeholder="e.g. 1.2.3"
+      />
+    </div>
+
+    <div class="glass-card">
+      <h5><i class="fas fa-newspaper icon-label"></i> What's New</h5>
+      <textarea
+        id="whats_new"
+        class="form-control"
+        placeholder="Enter latest update info"
+      ></textarea>
+    </div>
+
+    <div class="glass-card">
+      <h5><i class="fas fa-bullhorn icon-label"></i> Global Notice</h5>
+      <textarea
+        id="notice"
+        class="form-control"
+        placeholder="Enter global notice or message"
+      ></textarea>
+    </div>
+
+    <div class="glass-card">
+      <h5><i class="fas fa-download icon-label"></i> Download Link</h5>
+      <input
+        type="text"
+        id="update_link"
+        class="form-control"
+        placeholder="Full URL for game download/update"
+      />
+    </div>
+
+    <div class="glass-card">
+      <h5><i class="fas fa-tools icon-label"></i> Maintenance Mode</h5>
+      <select id="maintenance" class="form-select">
+        <option value="false" selected>OFF</option>
+        <option value="true">ON</option>
+      </select>
+    </div>
+
+    <button class="btn-neon" onclick="saveData()">
+      <i class="fas fa-save"></i> Save Changes
+    </button>
+
+    <div class="footer-text">
+      &copy; 2025 NovaStrikeX. All rights reserved.
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
+  <script>
+    // Your Firebase Config Here:
+    const firebaseConfig = {
+      apiKey: "AIzaSyAjMuTTJtsvr5i9xAqzQuULciJrEkUCtgg",
+      authDomain: "sheba-khujun.firebaseapp.com",
+      databaseURL:
+        "https://sheba-khujun-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "sheba-khujun",
+      storageBucket: "sheba-khujun.firebasestorage.app",
+      messagingSenderId: "596961253953",
+      appId: "1:596961253953:web:370090c78cca43cdc9c4c0",
+      measurementId: "G-KTFBTHVRXG",
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Load data from Firebase on page load
+    function loadData() {
+      db.ref("launcher").once("value").then((snapshot) => {
+        const data = snapshot.val() || {};
+        document.getElementById("version").value = data.version || "";
+        document.getElementById("whats_new").value = data.whats_new || "";
+        document.getElementById("notice").value = data.notice || "";
+        document.getElementById("update_link").value = data.update_link || "";
+        document.getElementById("maintenance").value =
+          data.maintenance === true ? "true" : "false";
+      });
+    }
+
+    // Save data to Firebase
+    function saveData() {
+      const data = {
+        version: document.getElementById("version").value.trim(),
+        whats_new: document.getElementById("whats_new").value.trim(),
+        notice: document.getElementById("notice").value.trim(),
+        update_link: document.getElementById("update_link").value.trim(),
+        maintenance: document.getElementById("maintenance").value === "true",
+      };
+
+      // Basic validation
+      if (!data.version) return alert("❌ Please enter the game version.");
+      if (!data.update_link) return alert("❌ Please enter the download link.");
+
+      db.ref("launcher").set(data, (error) => {
+        if (error) {
+          alert("❌ Error saving data!");
+        } else {
+          alert("✅ Data saved successfully!");
+        }
+      });
+    }
+
+    // Initial load
+    loadData();
+  </script>
+</body>
+</html>
